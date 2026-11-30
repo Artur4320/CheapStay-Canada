@@ -974,9 +974,8 @@ fun EasyWayApp() {
                     .background(Brush.verticalGradient(listOf(Color(0xF2F7FCFF), Color(0xF0EAF4FB), Color(0xF2E4F0F9))))
                     .border(2.2.dp, Brush.linearGradient(listOf(Color(0xFFBDEBFF), Color(0xFF4DA9DE), Color(0xFFDDF5FF))), dialogShape)
             ) {
-                RegionDialogOrnaments(modifier = Modifier.matchParentSize().alpha(0.30f))
                 Box(Modifier.matchParentSize().padding(6.dp).border(0.8.dp, Color(0xFF8CCDEB).copy(alpha = 0.72f), RoundedCornerShape(25.dp)))
-                Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 42.dp, bottom = 46.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 26.dp, bottom = 46.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
                     Text(if (french) "Choisissez votre province" else "Choose your province", color = Color(0xFF14263D), fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
                     Spacer(Modifier.height(10.dp))
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
