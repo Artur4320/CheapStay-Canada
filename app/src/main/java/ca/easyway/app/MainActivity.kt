@@ -389,18 +389,17 @@ fun EasyWayApp() {
                     Card(
                         Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.42f))
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFE6DDF7).copy(alpha = 0.85f))
                     ) {
                         Box(Modifier.fillMaxWidth()) {
-                            if (selectedRegion == "British Columbia") {
-                                BritishColumbiaCardArtwork(Modifier.matchParentSize())
-                            }
                             Column(
                                 Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                             Text(
-                                if (french) "Où voyagez-vous ?" else "Where are you travelling?",
+                                if (french) "Où allez-vous ?" else "Where you need to go?",
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
                                 color = Color(0xFF101828)
                             )
@@ -423,7 +422,7 @@ fun EasyWayApp() {
                                     Text("🏞️", style = MaterialTheme.typography.headlineLarge)
                                     Column(Modifier.weight(1f).padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
-                                            if (selectedRegion == "ALL") "Stay in Canada" else "Stay in $selectedRegion",
+                                            if (selectedRegion == "ALL") "Explore Canada" else "Explore $selectedRegion",
                                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
                                             color = Color(0xFF101828)
                                         )
@@ -454,7 +453,7 @@ fun EasyWayApp() {
                                     Column(Modifier.weight(1f).padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
                                             if (french) "Voyager dans une autre province" else "Explore Canada",
-                                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+                                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
                                             color = Color(0xFF101828)
                                         )
                                     }
