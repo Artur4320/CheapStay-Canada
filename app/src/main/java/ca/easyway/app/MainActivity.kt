@@ -228,7 +228,12 @@ fun EasyWayApp() {
                 else -> null
             }
             if (provider == null) {
-                locationMessage = if (french) "Activez la localisation et réessayez." else "Turn on Location services and try again."
+                locationMessage = if (french) "Activez la localisation dans les paramètres, puis revenez et réessayez." else "Location is turned off. Enable it in Settings, then return and try again."
+                try {
+                    context.startActivity(android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                } catch (_: Exception) {
+                    locationMessage = if (french) "Activez la localisation et réessayez." else "Turn on Location services and try again."
+                }
             } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
                 locationManager.getCurrentLocation(provider, null, context.mainExecutor) { location ->
                     if (location != null) {
