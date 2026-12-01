@@ -913,7 +913,15 @@ fun EasyWayApp() {
                             }
                         }
                     }
-                    OutlinedButton(onClick = { currentPage = 4 }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { currentPage = 4 },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = Color(0xD9D8EAF4),
+                            contentColor = Color(0xFF16354F)
+                        ),
+                        border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF53B9C3))
+                    ) {
                         Text(if (french) "Trouver un hébergement" else "Find accommodation")
                     }
                 } else {
