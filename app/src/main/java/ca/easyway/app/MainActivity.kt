@@ -1497,38 +1497,30 @@ private fun ProvinceFlag(region: String) {
 @Composable
 private fun CanadaMiniMap(modifier: Modifier = Modifier, selectedRegion: String) {
     Canvas(modifier) {
-        val base = Color(0xFF9CB4C8)
-        val accent = Color(0xFF24C6BC)
-        val muted = Color(0xFF547B9B)
-        // Simplified, stylized Canada silhouette as a compact visual cue.
-        val p = androidx.compose.ui.graphics.Path().apply {
-            moveTo(size.width*.08f,size.height*.55f); lineTo(size.width*.14f,size.height*.25f)
-            lineTo(size.width*.23f,size.height*.12f); lineTo(size.width*.30f,size.height*.25f)
-            lineTo(size.width*.38f,size.height*.18f); lineTo(size.width*.48f,size.height*.28f)
-            lineTo(size.width*.58f,size.height*.18f); lineTo(size.width*.67f,size.height*.22f)
-            lineTo(size.width*.78f,size.height*.12f); lineTo(size.width*.88f,size.height*.30f)
-            lineTo(size.width*.94f,size.height*.44f); lineTo(size.width*.84f,size.height*.55f)
-            lineTo(size.width*.77f,size.height*.62f); lineTo(size.width*.67f,size.height*.64f)
-            lineTo(size.width*.61f,size.height*.82f); lineTo(size.width*.52f,size.height*.75f)
-            lineTo(size.width*.42f,size.height*.88f); lineTo(size.width*.34f,size.height*.70f)
-            lineTo(size.width*.24f,size.height*.72f); lineTo(size.width*.18f,size.height*.62f); close()
+        val aqua = Color(0xFF53B9C3)
+        val navy = Color(0xFF17496B)
+        val pale = Color(0xFFEAF7FA)
+        val w = size.width
+        val h = size.height
+        // Folded-map outline: a clear map symbol, not a decorative silhouette.
+        val mapPath = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w*.16f,h*.22f); lineTo(w*.40f,h*.13f); lineTo(w*.60f,h*.20f)
+            lineTo(w*.84f,h*.13f); lineTo(w*.84f,h*.78f); lineTo(w*.60f,h*.86f)
+            lineTo(w*.40f,h*.78f); lineTo(w*.16f,h*.86f); close()
         }
-        drawPath(p,base.copy(alpha=.35f))
-        drawPath(p,muted,style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
-        if (selectedRegion == "British Columbia") {
-            val bc = androidx.compose.ui.graphics.Path().apply {
-                moveTo(size.width*.08f,size.height*.55f); lineTo(size.width*.14f,size.height*.25f)
-                lineTo(size.width*.23f,size.height*.12f); lineTo(size.width*.30f,size.height*.25f)
-                lineTo(size.width*.26f,size.height*.48f); lineTo(size.width*.24f,size.height*.72f)
-                lineTo(size.width*.18f,size.height*.62f); close()
-            }
-            drawPath(bc,accent.copy(alpha=.72f))
+        drawPath(mapPath, pale.copy(alpha=.22f))
+        drawPath(mapPath, aqua.copy(alpha=.9f), style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.6.dp.toPx()))
+        drawLine(aqua.copy(alpha=.55f),Offset(w*.40f,h*.14f),Offset(w*.40f,h*.78f),1.dp.toPx())
+        drawLine(aqua.copy(alpha=.55f),Offset(w*.60f,h*.20f),Offset(w*.60f,h*.86f),1.dp.toPx())
+        val route = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w*.23f,h*.65f); cubicTo(w*.34f,h*.52f,w*.43f,h*.60f,w*.50f,h*.43f)
+            cubicTo(w*.57f,h*.34f,w*.68f,h*.39f,w*.77f,h*.27f)
         }
-        // province divisions
-        for (i in 1..5) drawLine(muted.copy(alpha=.35f),Offset(size.width*(.25f+i*.10f),size.height*.28f),Offset(size.width*(.25f+i*.10f),size.height*.68f),1.dp.toPx())
-        drawCircle(accent,3.dp.toPx(),Offset(size.width*.16f,size.height*.55f))
-        drawCircle(Color(0xFFECF8FF),2.dp.toPx(),Offset(size.width*.78f,size.height*.53f))
-        drawLine(accent,Offset(size.width*.16f,size.height*.55f),Offset(size.width*.78f,size.height*.53f),2.dp.toPx())
+        drawPath(route, aqua, style=androidx.compose.ui.graphics.drawscope.Stroke(width=2.6.dp.toPx(), cap=androidx.compose.ui.graphics.StrokeCap.Round))
+        drawCircle(navy,3.3.dp.toPx(),Offset(w*.23f,h*.65f))
+        drawCircle(pale,2.dp.toPx(),Offset(w*.23f,h*.65f))
+        drawCircle(aqua,4.dp.toPx(),Offset(w*.77f,h*.27f))
+        drawCircle(pale,2.dp.toPx(),Offset(w*.77f,h*.27f))
     }
 }
 
