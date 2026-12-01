@@ -377,7 +377,7 @@ fun EasyWayApp() {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(if (french) "Votre voyage. Toutes les options. Au même endroit." else "Your trip. Every option. One place.", style = MaterialTheme.typography.bodyLarge, color = if (selectedRegion == "British Columbia") Color.White else Color(0xFF172033))
                         TextButton(onClick = { showRegionDialog = true }, contentPadding = PaddingValues(0.dp)) {
-                            Text((if (selectedRegion == "ALL") (if (french) "Tout le Canada" else "All Canada") else selectedRegion) + "  ⌄", color = Color(0xFF45E2D0), style = MaterialTheme.typography.titleMedium)
+                            Text((if (selectedRegion == "ALL") (if (french) "Tout le Canada" else "All Canada") else selectedRegion) + "  ⌄", color = if (selectedRegion == "British Columbia") Color(0xFF53B9C3) else Color(0xFF45E2D0), style = MaterialTheme.typography.titleMedium)
                         }
                     }
                     LanguageFlagButton(
@@ -409,7 +409,7 @@ fun EasyWayApp() {
                                     destinationRegion = selectedRegion
                                 },                                shape = RoundedCornerShape(20.dp),                                border = androidx.compose.foundation.BorderStroke(
                                     if (!travelOutsideRegion) 2.dp else 1.dp,
-                                    if (!travelOutsideRegion) Color(0xFF1769D2) else Color(0xFFD5D9E0)
+                                    if (!travelOutsideRegion) (if (selectedRegion == "British Columbia") Color(0xFF53B9C3) else Color(0xFF1769D2)) else Color(0xFFD5D9E0)
                                 ),
                                 colors = CardDefaults.cardColors(
                                     containerColor = if (!travelOutsideRegion) Color(0xFFEAF2FF).copy(alpha = 0.42f) else Color.White.copy(alpha = 0.42f)
@@ -430,7 +430,7 @@ fun EasyWayApp() {
                                     RadioButton(
                                         selected = !travelOutsideRegion,
                                         onClick = { travelOutsideRegion = false; destinationRegion = selectedRegion },
-                                        colors = RadioButtonDefaults.colors(selectedColor = Color(0xFF1769D2))
+                                        colors = RadioButtonDefaults.colors(selectedColor = if (selectedRegion == "British Columbia") Color(0xFF53B9C3) else Color(0xFF1769D2)
                                     )
                                 }
                             }
@@ -439,7 +439,7 @@ fun EasyWayApp() {
                                 shape = RoundedCornerShape(20.dp),
                                 border = androidx.compose.foundation.BorderStroke(
                                     if (travelOutsideRegion) 2.dp else 1.dp,
-                                    if (travelOutsideRegion) Color(0xFF1769D2) else Color(0xFFD5D9E0)
+                                    if (travelOutsideRegion) (if (selectedRegion == "British Columbia") Color(0xFF53B9C3) else Color(0xFF1769D2)) else Color(0xFFD5D9E0)
                                 ),
                                 colors = CardDefaults.cardColors(
                                     containerColor = if (travelOutsideRegion) Color(0xFFEAF2FF).copy(alpha = 0.42f) else Color.White.copy(alpha = 0.42f)
